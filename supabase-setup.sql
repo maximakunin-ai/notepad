@@ -12,6 +12,9 @@ create table if not exists public.trip_content (
 
 alter table public.trip_content enable row level security;
 
+-- Ensure the anon role has table privileges; RLS policies below restrict rows/actions.
+grant select, insert, update on public.trip_content to anon;
+
 drop policy if exists "Public can read trip content" on public.trip_content;
 create policy "Public can read trip content"
 on public.trip_content for select to anon using (true);
