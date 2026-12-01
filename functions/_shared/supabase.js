@@ -18,7 +18,8 @@ export function json(data, status = 200, headers = {}) {
 
 export function errorResponse(error, message) {
   console.error(message, error);
-  return json({ error: message }, 500);
+  const detail = error instanceof Error ? error.message : String(error);
+  return json({ error: message, detail }, 500);
 }
 
 export function validDay(value) {
