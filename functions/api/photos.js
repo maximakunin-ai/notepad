@@ -11,7 +11,7 @@ export async function onRequestGet({ env }) {
     if (!response.ok) throw new Error(await response.text());
     const objects = await response.json();
     const photos = objects.map(item => {
-      const match = String(item.name || '').match(/^day-(\\d+)\\.webp$/);
+      const match = String(item.name || '').match(/^day-(\d+)\.webp$/);
       return match ? { day: Number(match[1]), url: `${url}/storage/v1/object/public/photos/${item.name}` } : null;
     }).filter(Boolean);
     return json({ photos });
