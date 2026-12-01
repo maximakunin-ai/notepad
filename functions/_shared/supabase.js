@@ -6,7 +6,7 @@ export function supabaseConfig(env) {
 }
 
 export function supabaseHeaders(key, extra = {}) {
-  return { apikey: key, Authorization: `Bearer ${key}`, ...extra };
+  return { apikey: key, ...extra };
 }
 
 export function json(data, status = 200, headers = {}) {
